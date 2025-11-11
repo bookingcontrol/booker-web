@@ -3,6 +3,9 @@ node_modules/
 .pnp
 .pnp.js
 
+# Lock files (keep package-lock.json in repo for CI)
+# package-lock.json - KEEP THIS IN REPO
+
 # Testing
 coverage/
 
