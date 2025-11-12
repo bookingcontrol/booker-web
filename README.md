@@ -1,37 +1,24 @@
-# booker-web
+# Booker Web Frontend
 
-Frontend для системы бронирования столов.
+## Версии
 
-## Технологии
+- **v1** (текущая) - Простой HTML/JS фронтенд без фреймворков
+  - Файл: `index.html`
+  - Сборка: `npm run build` (копирует index.html в dist/)
+  
+- **v2** (в разработке) - React фронтенд
+  - Файлы: `src-v2/`
+  - Конфиг: `vite.config-v2.ts`
+  - Для использования v2: переименуйте `vite.config-v2.ts` в `vite.config.ts` и `src-v2/` в `src/`
 
-- React 18
-- TypeScript
-- Vite
+## Текущая версия: v1
 
-## Разработка
-
-```bash
-# Установить зависимости
-npm install
-
-# Запустить dev сервер
-npm run dev
-
-# Собрать для продакшена
-npm run build
-```
+Простой HTML фронтенд с встроенным JavaScript. Работает без авторизации.
 
 ## Сборка
 
-После сборки (`npm run build`) файлы будут в `dist/`, которые затем используются в `booker-admin-gateway`.
-
-## Интеграция с admin-gateway
-
-В `booker-infra/docker-compose.yml` настроен volume для монтирования `dist/`:
-
-```yaml
-volumes:
-  - ../booker-web/dist:/root/web/dist:ro
+```bash
+npm run build
 ```
 
-Или можно копировать `dist/` в Docker образ `admin-gateway` при сборке.
+Собранные файлы будут в `dist/` и автоматически подхватываются admin-gateway.
