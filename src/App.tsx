@@ -1,27 +1,57 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react';
+import { apiClient } from './api/client';
+import Login from './components/Login';
+import Register from './components/Register';
+import Dashboard from './components/Dashboard';
 
 function App() {
-  const [apiInfo, setApiInfo] = useState<any>(null)
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
   useEffect(() => {
-    fetch('/api')
-      .then(res => res.json())
-      .then(data => setApiInfo(data))
-      .catch(err => console.error('Failed to fetch API info:', err))
-  }, [])
+    // Check if user is already authenticated
+    const token = apiClient.getToken();
+    if (token) {
+      setIsAuthenticated(true);
+    }
+    setCheckingAuth(false);
+  }, []);
 
-  return (
-    <div style={{ padding: '2rem', fontFamily: 'system-ui' }}>
-      <h1>Booker Admin Panel</h1>
-      {apiInfo && (
-        <div>
-          <h2>API Info</h2>
-          <pre>{JSON.stringify(apiInfo, null, 2)}</pre>
-        </div>
-      )}
-      <p>Frontend is being developed...</p>
-    </div>
-  )
+  if (checkingAuth) {
+    return (
+      <div style={{ 
+        minHeight: '100vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center' 
+      }}>
+        Loading...
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    if (showRegister) {
+      return (
+        <Register
+          onRegister={() => {
+            setShowRegister(false);
+            // After registration, show login
+          }}
+          onSwitchToLogin={() => setShowRegister(false)}
+        />
+      );
+    }
+    return (
+      <Login
+        onLogin={() => setIsAuthenticated(true)}
+        onSwitchToRegister={() => setShowRegister(true)}
+      />
+    );
+  }
+
+  return <Dashboard onLogout={() => setIsAuthenticated(false)} />;
 }
 
 export default App
